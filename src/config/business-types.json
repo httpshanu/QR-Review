@@ -1,0 +1,178 @@
+{
+  "categories": [
+    {
+      "id": "restaurant",
+      "name": "Restaurant / Dhaba / Food Joint",
+      "keywords": ["khana", "taste", "service", "ambience", "hygiene", "family dinner"],
+      "emoji": "🍽️"
+    },
+    {
+      "id": "cafe",
+      "name": "Cafe / Coffee Shop / Bakery",
+      "keywords": ["coffee", "cold brew", "pastry", "ambience", "chill vibes", "work friendly"],
+      "emoji": "☕"
+    },
+    {
+      "id": "salon",
+      "name": "Salon / Spa / Parlour",
+      "keywords": ["haircut", "styling", "facial", "cleanliness", "polite staff", "hygiene"],
+      "emoji": "✂️"
+    },
+    {
+      "id": "clinic",
+      "name": "Doctor Clinic / Dental / Diagnostic",
+      "keywords": ["doctor behaviour", "hygiene", "clear explanation", "quick service", "caring staff"],
+      "emoji": "🩺"
+    },
+    {
+      "id": "mobile_store",
+      "name": "Mobile & Electronics Store",
+      "keywords": ["genuine products", "best price", "polite owner", "quick repair", "accessories"],
+      "emoji": "📱"
+    },
+    {
+      "id": "kirana",
+      "name": "Kirana / Supermarket / General Store",
+      "keywords": ["fresh items", "good rates", "all items available", "polite behaviour", "fast billing"],
+      "emoji": "🛒"
+    },
+    {
+      "id": "gym",
+      "name": "Gym / Fitness Center",
+      "keywords": ["modern equipment", "trainer support", "positive vibes", "clean washrooms", "spacious"],
+      "emoji": "💪"
+    },
+    {
+      "id": "clothing",
+      "name": "Boutique / Clothing Store",
+      "keywords": ["latest collection", "fabric quality", "reasonable pricing", "helpful staff", "fitting"],
+      "emoji": "👗"
+    },
+    {
+      "id": "other",
+      "name": "Other Local Business",
+      "keywords": ["excellent service", "polite staff", "recommended", "value for money"],
+      "emoji": "⭐"
+    }
+  ],
+  "templates": {
+    "5": {
+      "hinglish": [
+        "Bahut hi shandaar experience raha! Service ekdum quick thi aur staff ka behaviour kaafi polite tha. Definitely recommended!",
+        "Quality aur service dono top notch hain. Mera experience 10/10 raha, yahan dobara zaroor visit karunga.",
+        "Sach me one of the best spots in town. Pocket-friendly pricing aur super friendly staff. Highly recommended to everyone!",
+        "Overall best experience! Cleanliness, service aur guidance sab lajawab tha. Keep up the great work!"
+      ],
+      "hindi": [
+        "बहुत ही शानदार अनुभव रहा! सेवा बहुत तेज़ थी और स्टाफ़ का व्यवहार बेहद विनम्र था। ज़रूर पधारें!",
+        "गुणवत्ता और सेवा दोनों बहुत ही बढ़िया हैं। मेरा अनुभव बहुत अच्छा रहा, यहाँ बार-बार आना पसंद करूँगा।",
+        "सभी चीज़ों का स्तर बहुत ही उम्दा है। साफ़-सफ़ाई और बेहतरीन अनुभव के लिए 5 स्टार!"
+      ],
+      "english": [
+        "Absolutely amazing experience! The service was super quick and the staff was extremely courteous. Highly recommended to everyone!",
+        "Top-notch quality and great hospitality. One of the best places in town. Will definitely visit again!",
+        "Exceeded all my expectations! Great attention to detail and value for money. 5 stars well deserved!"
+      ],
+      "marathi": [
+        "अप्रतिम अनुभव आला! सेवा खूप वेगवान होती आणि कर्मचारी अत्यंत विनम्र होते. नक्की भेट द्या!",
+        "दर्जा आणि आदरातिथ्य दोन्ही उत्तम आहेत. पुन्हा नक्की येईन!"
+      ],
+      "gujarati": [
+        "ખૂબ જ સરસ અનુભવ રહ્યો! સર્વિસ એકદમ ઝડપી અને સ્ટાફ ખૂબ જ વિનમ્ર છે. ચોક્કસ મુલાકાત લો!",
+        "ગુણવત્તા અને સ્વચ્છતા બંને શ્રેષ્ઠ છે. ફરીથી ચોક્કસ આવીશ!"
+      ]
+    },
+    "4": {
+      "hinglish": [
+        "Kaafi achha experience tha. Staff helpful tha aur service bhi timely mili. Ek baar zaroor try karein.",
+        "Overall great visit! Thoda sa rush tha par staff ne sab comfortably handle kar liya. Value for money place.",
+        "Quality achhi hai aur rates bhi reasonable hain. Satisfied with the service!"
+      ],
+      "hindi": [
+        "काफ़ी अच्छा अनुभव रहा। सेवा समय पर मिली और स्टाफ़ काफ़ी सहयोगी था।",
+        "अनुभव बहुत बढ़िया था। थोड़ी भीड़ थी पर सेवा में कोई कमी नहीं आई। ज़रूर आज़माएँ।"
+      ],
+      "english": [
+        "Really good experience overall. Prompt service and helpful staff. Recommended!",
+        "Great quality and reasonable pricing. Slightly busy during peak hours but well managed."
+      ],
+      "marathi": [
+        "एकूणच खूप चांगला अनुभव आला. सेवा वेळेवर मिळाली आणि कर्मचारी मदतगार होते."
+      ],
+      "gujarati": [
+        "એકંદરે ખૂબ સારો અનુભવ રહ્યો. સ્ટાફ મદદરૂપ હતો અને સર્વિસ પણ સમયસર મળી."
+      ]
+    },
+    "3": {
+      "hinglish": [
+        "Theek-thaak experience raha. Service average thi, par improve karne ki thodi scope hai.",
+        "Decent visit. Everything was okay, but wait time thoda kam ho sakta tha."
+      ],
+      "hindi": [
+        "औसत अनुभव रहा। सेवा सामान्य थी, प्रतीक्षा समय में सुधार की गुंजाइश है।",
+        "ठीक-ठाक अनुभव रहा। गुणवत्ता सामान्य है।"
+      ],
+      "english": [
+        "Decent experience. Things were acceptable, though service speed could be slightly better.",
+        "Average experience. Hope to see better coordination next time."
+      ],
+      "marathi": [
+        "अनुभव ठीक होता. सेवा सामान्य होती, पण प्रतीक्षा वेळ थोडा कमी करता आला असता."
+      ],
+      "gujarati": [
+        "અનુભવ ઠીક રહ્યો. સર્વિસ સામાન્ય હતી, થોડો સુધારો થઈ શકે છે."
+      ]
+    },
+    "2": {
+      "hinglish": [
+        "Mera experience zyada achha nahi raha. Service kaafi slow thi aur management ko thoda dhyan dena chahiye.",
+        "Umeed se kam experience mila. Staff ko customer support par thoda improve karna hoga."
+      ],
+      "hindi": [
+        "अनुभव कुछ ख़ास नहीं रहा। सेवा काफ़ी धीमी थी, सुधार की ज़रूरत है।"
+      ],
+      "english": [
+        "Experience was below expectations. Wait times were long and staff communication needs improvement."
+      ],
+      "marathi": [
+        "अनुभव अपेक्षेप्रमाणे नव्हता. सेवा थोडी संथ होती, व्यवस्थापनाने लक्ष द्यावे."
+      ],
+      "gujarati": [
+        "અનુભવ અપેક્ષા કરતા ઓછો રહ્યો. સર્વિસ ધીમી હતી અને સુધારાની જરૂર છે."
+      ]
+    },
+    "1": {
+      "hinglish": [
+        "Kafi disappointed raha. Jo expect kiya tha wo service nahi mili. Management please customer complaints par dhyan de.",
+        "Service bilkul sahi nahi lagi. Overall bahut poor experience raha."
+      ],
+      "hindi": [
+        "बहुत निराशाजनक अनुभव रहा। प्रबंधन को ग्राहकों की सुविधाओं पर गंभीरता से ध्यान देना चाहिए।"
+      ],
+      "english": [
+        "Very disappointed with the experience. Service was inadequate and needs serious management attention."
+      ],
+      "marathi": [
+        "खूपच निराशाजनक अनुभव आला. सेवेमध्ये तातडीने सुधारणा करणे आवश्यक आहे."
+      ],
+      "gujarati": [
+        "ખૂબ જ નિરાશાજનક અનુભવ રહ્યો. મેનેજમેન્ટે ગ્રાહક સેવા પર તાત્કાલિક ધ્યાન આપવું જોઈએ."
+      ]
+    }
+  },
+  "ownerReplies": {
+    "positive": [
+      "Thank you so much for your wonderful words and 5-star rating! We are thrilled to serve you and look forward to welcoming you again soon. 😊",
+      "Thank you for sharing your valuable review! Your satisfaction means the world to our team. See you again!",
+      "We are delighted to hear you had a great experience! We look forward to serving you with the same excellence next time."
+    ],
+    "neutral": [
+      "Thank you for your feedback! We appreciate you taking the time to share your experience. We are working on speeding up our service for an even better experience next time.",
+      "Thank you for your valuable feedback. We take all guest suggestions seriously and are actively improving our operations."
+    ],
+    "critical": [
+      "We sincerely apologize for the inconvenience you experienced. Your satisfaction is our top priority. Please connect with us directly so we can resolve this and make it right for you.",
+      "We are truly sorry that your visit did not meet expectations. Please reach out to our management team directly so we can address your concerns immediately."
+    ]
+  }
+}

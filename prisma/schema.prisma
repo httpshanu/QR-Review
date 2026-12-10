@@ -1,0 +1,185 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String?   @unique
+  phone        String?   @unique
+  name         String?
+  passwordHash String?
+  role         String    @default("owner") // admin, owner
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  shops        Shop[]
+  otpCodes     OtpCode[]
+}
+
+model OtpCode {
+  id         String    @id @default(cuid())
+  phone      String
+  codeHash   String
+  purpose    String    @default("login")
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  userId     String?
+  user       User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([phone, createdAt])
+}
+
+model Shop {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  name             String
+  businessType     String   @default("restaurant")
+  city             String   @default("Mumbai")
+  ownerId          String?
+  owner            User?    @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  ownerName        String?
+  ownerPhone       String
+  ownerEmail       String?
+  googleReviewLink String   @default("https://search.google.com")
+  defaultLanguage   String   @default("english")
+  placeId           String?
+  googleRating      Float?
+  googleReviewCount Int?
+  logoUrl           String?
+  bannerUrl         String?
+  status           String   @default("active") // active, disabled
+  trialEndsAt      DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  subscriptions    Subscription[]
+  reviews          Review[]
+  orders           PaymentOrder[]
+  reminderLogs     ReminderLog[]
+  scanEvents       ScanEvent[]
+  privateFeedbacks PrivateFeedback[]
+
+  @@index([ownerId])
+  @@index([ownerPhone])
+  @@index([status])
+}
+
+model Subscription {
+  id            String   @id @default(cuid())
+  shopId        String
+  shop          Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  planMonths    Int      @default(6) // 0 (trial), 3, 6, 8, 12
+  isTrial       Boolean  @default(false)
+  startAt       DateTime @default(now())
+  endAt         DateTime
+  amount        Int      @default(4999)
+  status        String   @default("active") // active, expired, cancelled
+  daysRemaining Int      @default(180)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([shopId, status, endAt])
+}
+
+model Review {
+  id            String    @id @default(cuid())
+  shopId        String
+  shop          Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  rating        Int       @default(5)
+  generatedText String
+  finalText     String?
+  customerName  String?
+  language      String    @default("english")
+  aiReply       String?
+  isPositive    Boolean   @default(true)
+  copiedAt      DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([shopId, createdAt])
+}
+
+model PaymentOrder {
+  id               String   @id @default(cuid())
+  shopId           String
+  shop             Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  amount           Int
+  gstAmount        Int      @default(0)
+  planMonths       Int
+  currency         String   @default("INR")
+  status           String   @default("created") // created, paid, failed
+  paymentGateway   String   @default("razorpay")
+  gatewayOrderId   String?
+  gatewayPaymentId String?
+  gatewaySignature String?
+  invoiceNumber    String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([shopId, createdAt])
+  @@index([gatewayOrderId])
+}
+
+model ReminderLog {
+  id             String   @id @default(cuid())
+  shopId         String
+  shop           Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  subscriptionId String?
+  reminderType   String   // 7_days, 3_days, 1_day, expired
+  recipient      String   @default("owner") // owner, admin
+  channel        String   @default("whatsapp") // whatsapp, sms, email
+  message        String
+  status         String   @default("sent") // sent, failed
+  sentAt         DateTime @default(now())
+
+  @@index([shopId, sentAt])
+  @@index([subscriptionId, reminderType, recipient])
+}
+
+model ScanEvent {
+  id        String   @id @default(cuid())
+  shopId    String
+  shop      Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  eventType String   // scan, rating_selected, copied, google_redirect, private_feedback
+  rating    Int?
+  ipHash    String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([shopId, eventType, createdAt])
+}
+
+model PrivateFeedback {
+  id            String   @id @default(cuid())
+  shopId        String
+  shop          Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  rating        Int
+  message       String
+  customerName  String?
+  customerPhone String?
+  resolved      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  @@index([shopId, resolved, createdAt])
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorEmail String?
+  action     String   // SHOP_CREATED, SHOP_UPDATED, SHOP_DISABLED, SHOP_ENABLED, SUBSCRIPTION_RENEWED, REMINDERS_DISPATCHED
+  entity     String   @default("shop")
+  entityId   String?
+  details    String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entityId, createdAt])
+}
